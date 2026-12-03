@@ -114,6 +114,7 @@
             { id: '18', name: '44 quad', exportName: 'quad', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
             { id: '19', name: '46 chest', exportName: 'chest', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
             { id: '20', name: '48 lat', exportName: 'lat', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
+            { id: '64', name: '49 x5 20s piriformis', exportName: 'x5 piriformis', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
             { id: '21', name: '50 shoulder ROM', exportName: 'shoulder ROM', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
             { id: '22', name: '52 ham', exportName: 'ham', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
             { id: '23', name: '54 inner thigh', exportName: 'inner thigh', exportGroup: 'Stretch', color: BASE_COLORS[3], count: 0 },
@@ -157,7 +158,7 @@
 
         // One-time changes to saved data, applied in order when the stored version is lower.
         // Runs once per browser, so squares deleted later stay deleted.
-        const DATA_VERSION = 11;
+        const DATA_VERSION = 12;
         const fromCode = id => INITIAL_DATA.find(i => i.id === id);
         const addFromCode = (items, ids) => [...items, ...ids.filter(id => !items.some(i => i.id === id)).map(fromCode)];
         const MIGRATIONS = {
@@ -201,7 +202,8 @@
                 return updated;
             }),
             // Lavender Mobility squares turn blue, unless recolored by hand
-            11: (items) => items.map(i => ['38a', '39', '38b', '39a', '39b'].includes(i.id) && i.color === BASE_COLORS[1] ? { ...i, color: BASE_COLORS[0] } : i)
+            11: (items) => items.map(i => ['38a', '39', '38b', '39a', '39b'].includes(i.id) && i.color === BASE_COLORS[1] ? { ...i, color: BASE_COLORS[0] } : i),
+            12: (items) => addFromCode(items, ['64'])
         };
 
         function App() {
